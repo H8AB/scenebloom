@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SceneBloom · 编辑器</title>
+    <title>SceneBloom · Scene editor</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
@@ -11,57 +11,76 @@
       <div class="brand">
         <span class="brand-mark">S</span>
         <div>
-          <strong>SceneBloom</strong><small>场景编辑器</small>
+          <strong>SceneBloom</strong
+          ><small><span data-i18n>Scene editor</span></small>
         </div>
       </div>
       <div class="top-actions">
-        <button id="open-example" class="quiet">重置案例</button>
+        <select id="language" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="zh-CN" lang="zh-CN">简体中文</option>
+        </select>
+        <button id="open-example" class="quiet">
+          <span data-i18n>Reset example</span>
+        </button>
         <label class="button quiet"
-          >导入 JSON<input
+          ><span data-i18n>Import JSON</span
+          ><input
             id="file-input"
             type="file"
             accept="application/json,.json"
             hidden
         /></label>
-        <button id="save-json" class="quiet">保存 JSON</button>
-        <button id="save-svg" class="quiet">导出 SVG</button>
-        <button id="save-png" class="primary">导出 PNG</button>
+        <button id="save-json" class="quiet">
+          <span data-i18n>Save JSON</span>
+        </button>
+        <button id="save-svg" class="quiet">
+          <span data-i18n>Export SVG</span>
+        </button>
+        <button id="save-png" class="primary">
+          <span data-i18n>Export PNG</span>
+        </button>
       </div>
     </header>
     <main class="layout">
       <aside class="left-panel">
         <div class="section-head">
-          <span class="eyebrow">SCENE</span>
-          <h1>场景画布</h1>
-          <p>把产品事实放进清晰、可编辑的视觉场景。</p>
+          <h1><span data-i18n>Canvas</span></h1>
         </div>
         <div class="field">
-          <label for="scene-title">标题</label
+          <label for="scene-title"><span data-i18n>Scene title</span></label
           ><input id="scene-title" type="text" />
         </div>
         <div class="field">
-          <label for="scene-ratio">画幅</label
+          <label for="scene-ratio"><span data-i18n>Aspect ratio</span></label
           ><select id="scene-ratio">
-            <option value="1200x1200">1:1 · 商品主图</option>
-            <option value="1200x1500">4:5 · 社交广告</option>
-            <option value="1600x900">16:9 · 横幅</option>
+            <option value="1200x1200">
+              <span data-i18n>1:1 · Product listing</span>
+            </option>
+            <option value="1200x1500">
+              <span data-i18n>4:5 · Social ad</span>
+            </option>
+            <option value="1600x900">
+              <span data-i18n>16:9 · Banner</span>
+            </option>
           </select>
         </div>
         <div class="field">
-          <label for="scene-bg">背景色</label
+          <label for="scene-bg"><span data-i18n>Background</span></label
           ><input id="scene-bg" type="color" />
         </div>
         <div class="divider"></div>
         <div class="row-heading">
-          <h2>画面元素</h2>
+          <h2><span data-i18n>Layers</span></h2>
           <span id="layer-count"></span>
         </div>
         <div id="layers" class="layers"></div>
         <div class="add-row">
-          <button id="add-text">+ 文本</button
-          ><button id="add-callout">+ 标注</button
+          <button id="add-text"><span data-i18n>+ Text</span></button
+          ><button id="add-callout"><span data-i18n>+ Callout</span></button
           ><label class="button"
-            >+ 图片<input
+            ><span data-i18n>+ Image</span
+            ><input
               id="image-input"
               type="file"
               accept="image/png,image/jpeg,image/webp,image/svg+xml"
@@ -71,26 +90,33 @@
       </aside>
       <section class="stage-wrap">
         <div class="stage-top">
-          <span class="stage-label"><span class="live-dot"></span>实时预览</span
+          <span class="stage-label"
+            ><span class="live-dot"></span><span data-i18n>Preview</span></span
           ><span id="canvas-size"></span>
         </div>
         <div id="stage" class="stage"></div>
         <div class="stage-bottom">
-          <span>点击元素选择，拖动调整位置</span
+          <span
+            ><span data-i18n>Select an element and drag to move it.</span></span
           ><span id="status" role="status"></span>
         </div>
       </section>
       <aside class="right-panel">
         <div class="section-head compact">
-          <span class="eyebrow">INSPECTOR</span>
-          <h2>元素属性</h2>
-          <p>选中画布或左侧列表中的元素。</p>
+          <h2><span data-i18n>Properties</span></h2>
+          <p>
+            <span data-i18n
+              >Select an element on the canvas or in the layer list.</span
+            >
+          </p>
         </div>
         <div id="inspector" class="inspector">
-          <div class="empty-state">尚未选择元素</div>
+          <div class="empty-state">
+            <span data-i18n>No element selected</span>
+          </div>
         </div>
         <div class="evidence">
-          <span class="eyebrow">内容核对</span>
+          <span class="eyebrow"><span data-i18n>Source notes</span></span>
           <p id="evidence-text"></p>
         </div>
       </aside>

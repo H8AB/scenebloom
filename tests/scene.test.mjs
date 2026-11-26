@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { validateScene } from "../src/scene.mjs";
-import { renderSvg } from "../src/render.mjs";
+import { renderHtml, renderSvg } from "../src/render.mjs";
 
 const scene = JSON.parse(
   await readFile(
@@ -15,9 +15,24 @@ test("example is valid and its visual landmarks render", () => {
   assert.deepEqual(validateScene(scene), []);
   const svg = renderSvg(scene);
   assert.match(svg, /viewBox="0 0 1200 1200"/);
-  assert.match(svg, /柔和漫射灯罩/);
-  assert.match(svg, /轻触调光/);
+  assert.match(svg, /Diffusing shade/);
+  assert.match(svg, /Touch dimmer/);
   assert.match(svg, /data-element-id="lamp"/);
+});
+
+test("HTML exports identify the language of the scene", async () => {
+  const translated = JSON.parse(
+    await readFile(
+      new URL("../examples/luma-lamp.zh-CN.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.match(renderHtml(translated), /<html lang="zh-CN">/);
+  assert.match(renderSvg(translated), /柔和漫射灯罩/);
+  assert.match(renderHtml(scene), /<html lang="en">/);
+  const legacy = structuredClone(scene);
+  delete legacy.language;
+  assert.match(renderHtml(legacy), /<html lang="en">/);
 });
 
 test("rejects markup and unsupported image schemes", () => {

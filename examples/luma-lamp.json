@@ -1,10 +1,14 @@
 {
   "version": 1,
-  "title": "LUMA 01 概念台灯展示",
-  "description": "用场景画面展示一款虚构台灯的造型与三个演示卖点。",
+  "title": "LUMA 01 table lamp",
+  "description": "A concept lamp with three labeled features.",
   "scenario": "ecommerce",
-  "evidence": "本案例为虚构产品，文案仅用于演示。真实商品应核对规格和功能。",
-  "canvas": { "width": 1200, "height": 1200, "background": "#F4F0E8" },
+  "evidence": "LUMA 01 is a fictional lamp. Its features and illustration were created for this example.",
+  "canvas": {
+    "width": 1200,
+    "height": 1200,
+    "background": "#F4F0E8"
+  },
   "elements": [
     {
       "id": "brand",
@@ -32,7 +36,7 @@
       "type": "text",
       "x": 80,
       "y": 185,
-      "text": "让光，恰到好处。",
+      "text": "Light for slower evenings.",
       "fontSize": 64,
       "weight": 700,
       "color": "#183B34"
@@ -42,7 +46,7 @@
       "type": "text",
       "x": 83,
       "y": 235,
-      "text": "LUMA 01  ·  场景功能图解",
+      "text": "LUMA 01  ·  Table lamp",
       "fontSize": 25,
       "color": "#648075"
     },
@@ -93,7 +97,7 @@
       "height": 76,
       "targetX": 692,
       "targetY": 461,
-      "text": "柔和漫射灯罩",
+      "text": "Diffusing shade",
       "fontSize": 25,
       "fill": "#FFFFFF",
       "color": "#244A40",
@@ -108,7 +112,7 @@
       "height": 76,
       "targetX": 503,
       "targetY": 705,
-      "text": "三档亮度",
+      "text": "Three light levels",
       "fontSize": 25,
       "fill": "#FFFFFF",
       "color": "#244A40",
@@ -123,7 +127,7 @@
       "height": 76,
       "targetX": 600,
       "targetY": 903,
-      "text": "轻触调光",
+      "text": "Touch dimmer",
       "fontSize": 25,
       "fill": "#FFFFFF",
       "color": "#244A40",
@@ -155,10 +159,11 @@
       "type": "text",
       "x": 1120,
       "y": 1154,
-      "text": "概念演示",
+      "text": "Design concept",
       "fontSize": 18,
       "align": "end",
       "color": "#7B8D80"
     }
-  ]
+  ],
+  "language": "en"
 }

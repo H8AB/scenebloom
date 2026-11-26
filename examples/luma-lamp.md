@@ -1,23 +1,21 @@
-# LUMA 01 概念台灯案例
+# LUMA 01 table lamp
 
-这是一个虚构台灯的电商功能图示例，不对应实际出售的商品。台灯插画由本项目制作，三个功能标注仅用于展示工作流。
+**English** · [简体中文](luma-lamp.zh-CN.md)
 
-## 输入
+![LUMA 01 concept lamp with three feature labels](luma-lamp.png)
 
-- 目标：一张 1200 × 1200 的商品功能展示图。
-- 主体：LUMA 01 概念台灯插画，见 [`../assets/luma-lamp.svg`](../assets/luma-lamp.svg)。
-- 展示信息：柔和漫射灯罩、三档亮度、轻触调光。
-- 约束：标题与标注要在方图上可读；页脚标明“概念演示”。
+This 1200 × 1200 product graphic pairs a fictional table lamp with three callouts. The shade label points to the diffuser, the brightness label points into the pool of light, and the touch dimmer label points to the control on the stem. The illustration and feature list were created for this example.
 
-## 生成与编辑
+## Edit the example
 
-```bash
+1. Run `npm run preview` from the project folder and open the local address.
+2. Select **Touch dimmer** in the layer list to edit the label or move its target. Drag the box on the canvas to reposition it.
+3. Choose **Export PNG** for a square product image, **Export SVG** for vector output, or **Save JSON** to keep your edits.
+
+To reproduce the SVG and HTML from the original scene, run:
+
+```sh
 node scripts/render.mjs --scene examples/luma-lamp.json --out demo-output
-npm run preview
 ```
 
-在浏览器中选中标题可改文案，拖动标注可改变标签位置，导出 PNG 或 SVG。原始 JSON 保留各元素坐标、文案和素材链接，便于重新制作其他画幅。
-
-## 检查结果
-
-案例已在 1200 × 1200 浏览器画布中检查：产品主体完整，三条标注指向相应位置，中文和页脚未裁切；浏览器输出了 PNG 与 SVG，文字编辑和画幅切换正常。真实商品使用时，应将演示文案替换为可核实的产品资料，并使用获准的产品图片。
+[Editable scene](luma-lamp.json) · [Rendered SVG](luma-lamp-rendered.svg) · [PNG](luma-lamp.png) · [Source illustration](../assets/luma-lamp.svg)

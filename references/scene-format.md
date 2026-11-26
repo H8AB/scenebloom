@@ -1,6 +1,6 @@
 # Scene format v1
 
-The scene JSON is the editable source. `version` must be `1`; `canvas.width` and `canvas.height` are pixels from 200 to 6000; `canvas.background` is `#RRGGBB`. `title`, `description`, `scenario`, and `evidence` describe the scene and its factual basis. `elements` is an ordered array, back to front. Each element needs a unique lowercase slug `id`, `type`, `x`, and `y`.
+The scene JSON is the editable source. Set the optional `language` field to the language of the content (for example, `en` or `zh-CN`). HTML exports use English when the field is omitted. `version` must be `1`; `canvas.width` and `canvas.height` are pixels from 200 to 6000; `canvas.background` is `#RRGGBB`. `title`, `description`, `scenario`, and `evidence` describe the scene and its factual basis. `elements` is an ordered array, back to front. Each element needs a unique lowercase slug `id`, `type`, `x`, and `y`.
 
 Supported element types:
 

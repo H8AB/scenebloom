@@ -1,46 +1,50 @@
 # SceneBloom
 
-用一张场景图讲清楚产品怎么用、有哪些特点。给 SceneBloom（映景）一张产品照片和一份卖点清单，它会把产品、使用环境和功能说明编排在同一张图中。你可以拖动标注、修改文案，再导出商品功能图、装修方案图或广告图。
+**English** · [简体中文](README.zh-CN.md)
 
-![虚构台灯 LUMA 01 的功能展示案例](examples/luma-lamp.png)
+SceneBloom turns a product photo and a feature list into an editable graphic. Use callouts to point out a touch control on a lamp, label materials in a room concept, or lay out a product ad. Move the labels, revise the copy, then export an image or keep the JSON to edit later.
 
-> 上图是虚构产品的演示。真实商品的功能、尺寸、效果和素材使用权需要由使用者核实。
+![LUMA 01 concept lamp with a diffusing shade, three light levels and a touch dimmer](examples/luma-lamp.png)
 
-## 快速开始
+[Download the skill](https://github.com/H8AB/scenebloom/releases/latest/download/scenebloom.zip) · [Explore the lamp example](examples/luma-lamp.md)
 
-下载并解压[最新技能包](https://github.com/H8AB/scenebloom/releases/latest/download/scenebloom.zip)。本地编辑器需要 Node.js 20 或更新版本，没有第三方运行依赖。
+## Try the editor
 
-```bash
+Download and unzip the skill, then run the following from the directory containing `scenebloom/`. The editor needs Node.js 20 or later and uses no third-party runtime packages.
+
+```sh
 cd scenebloom
 npm run preview
 ```
 
-打开终端显示的 `http://127.0.0.1:4173`。编辑器会加载案例；可以点击元素修改文案和坐标，在画布上拖动，切换画幅、背景色，导入 JSON 或图片，然后导出 PNG、SVG、JSON。网页需要通过 HTTP 打开，不能直接以 `file://` 打开。
+Open the local address printed in the terminal. Select a label on the lamp or in the layer list, edit its text, then drag it into position. **Save JSON** keeps the editable scene. **Export PNG** produces a raster image at the canvas dimensions, and **Export SVG** preserves vector text and shapes.
 
-命令行生成可独立查看的 SVG 和 HTML：
+The editor opens in English on first use. Choose **简体中文** from the language menu for the Chinese interface and sample. The editor remembers your choice in this browser. Changing the interface language preserves the text and layout of imported or edited scenes.
 
-```bash
+## Install in an AI assistant
+
+Use the complete `scenebloom/` folder, including its scripts and assets.
+
+- **Codex.** Copy the folder into `.agents/skills/` in a project or `~/.agents/skills/` for personal use. [Codex skills](https://developers.openai.com/plugins/concepts/skills)
+- **Claude Code.** Copy the folder into `.claude/skills/` in a project or `~/.claude/skills/` for personal use. [Claude Code skills](https://code.claude.com/docs/en/skills)
+- **WorkBuddy.** Open the Skills panel and import the skill package. [WorkBuddy skills](https://free-plat-test.qcloudcdn.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+- **Claude or ChatGPT on the web.** Upload the release ZIP if custom skills are enabled for your account or workspace. [Claude instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [ChatGPT instructions](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+Attach a photo and try this prompt:
+
+> Show My Product. Use SceneBloom to make a 1200 × 1200 feature graphic for this lamp. Mark the shade and touch control using the supplied specifications. Deliver the editable JSON and a PNG.
+
+## Render from the command line
+
+```sh
 node scripts/render.mjs --scene examples/luma-lamp.json --out demo-output
 ```
 
-输出在 `demo-output/luma-lamp.svg` 和 `demo-output/luma-lamp.html`。命令行会把工作目录内的本地图片嵌入导出文件；PNG 在浏览器编辑器中导出。
+Open `demo-output/luma-lamp.html` in a browser or use `demo-output/luma-lamp.svg` in a design tool. The renderer embeds local image assets from the working directory. For browser exports, use local uploads or image URLs that allow cross-origin access.
 
-## 在智能体中安装
+## Use SceneBloom in a web app
 
-完整复制本仓库文件夹，保留 `SKILL.md`、`src/`、`scripts/`、`references/` 和案例素材。各平台的技能发现或上传入口不同：
-
-- **Codex**：将文件夹放入项目的 `.agents/skills/scenebloom/`，或用户级 `~/.agents/skills/scenebloom/`。参考 [Codex 技能说明](https://developers.openai.com/plugins/concepts/skills)。
-- **Claude Code**：将文件夹放入 `.claude/skills/scenebloom/` 或 `~/.claude/skills/scenebloom/`。参考 [Claude Code 技能说明](https://code.claude.com/docs/en/skills)。
-- **WorkBuddy**：通过技能页上传整个文件夹或 ZIP。参考 [WorkBuddy 技能说明](https://free-plat-test.qcloudcdn.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。
-- **Claude 网页端 / ChatGPT 网页端**：在账号支持自定义技能时，上传以 `scenebloom/` 为顶层目录的 ZIP；具体可用性以账号和工作区设置为准。参考 [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) 与 [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) 帮助文档。
-
-安装后可以从 **Show My Product** 开始，把产品资料和展示要求一起发给智能体。
-
-> Show My Product — 用 SceneBloom 为这款台灯做一张 1200 × 1200 的商品展示图。请把三项已核实的功能标在对应位置，并导出可编辑的原稿和 PNG。
-
-## 接入自己的 AI 网页应用
-
-网页应用的 AI 层负责收集产品资料并生成符合 [场景格式](references/scene-format.md) 的 JSON；本项目负责验证、预览和导出。网页不会仅凭放入 `SKILL.md` 就自动调用智能体。前端可直接复用 `src/scene.mjs` 与 `src/render.mjs`：
+Have your AI application produce a scene in the [JSON scene format](references/scene-format.md). Validate it and pass it to the same renderer the editor uses.
 
 ```js
 import { validateScene } from './src/scene.mjs';
@@ -51,27 +55,6 @@ if (errors.length) throw new Error(errors.join('\n'));
 const svg = renderSvg(scene);
 ```
 
-在生产环境中应对上传文件做大小和类型限制，并在服务端检查 AI 生成的 JSON。外部图片如不允许跨域读取，浏览器导出 PNG 时会提示图片读取失败；可改为上传本地素材或由应用后端提供可访问的图片。
+SceneBloom composes supplied photos, illustrations, text and callouts in 2D. For a photorealistic room makeover, create the concept image with your own image tool and bring it into the scene. Use verified claims and licensed assets for real listings.
 
-## 案例：LUMA 01 概念台灯
-
-[案例说明](examples/luma-lamp.md) · [可编辑 JSON](examples/luma-lamp.json) · [案例 PNG](examples/luma-lamp.png) · [渲染 SVG](examples/luma-lamp-rendered.svg) · [原始矢量素材](assets/luma-lamp.svg)
-
-案例展示了品牌标题、主产品画面、三处功能标注、英文页脚和“概念演示”提示。它用于验证中文排版、层级、标注连线、图片嵌入和浏览器导出。素材和产品信息均为本项目原创的虚构内容。
-
-## 项目结构
-
-- `SKILL.md`：供智能体调用的工作流。
-- `references/scene-format.md`：场景 JSON 结构。
-- `src/`：验证和渲染核心，Node.js 与浏览器共用。
-- `web/`：静态编辑器，可直接部署为静态网页。
-- `scripts/`：命令行渲染和本地预览服务。
-- `examples/`、`assets/`：可复现案例。
-
-运行 `npm test` 检查场景验证和渲染关键行为。发布前建议在目标平台用真实素材再跑一次完整流程。
-
-## 当前范围
-
-目前提供二维场景编排、图片叠放、文字和功能标注。它不内置图像生成模型，也不自动验证商品参数；装修照片的真实感改造需要由宿主环境中的图像编辑工具完成，再将结果导入场景。对真实商品，不应把概念效果当作实际拍摄或性能证明。
-
-许可证：[MIT](LICENSE)。欢迎通过 Issue 提交适配问题或案例需求，通过 Pull Request 改进模板和编辑器。
+Run `npm test` to check the scene validator and renderer. Distributed under the [MIT License](LICENSE).

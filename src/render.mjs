@@ -54,5 +54,5 @@ export function renderSvg(input) {
 
 export function renderHtml(scene) {
   const svg = renderSvg(scene);
-  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(scene.title || "Product scene")}</title><style>html,body{margin:0;min-height:100%;background:#e6e8e4;display:grid;place-items:center}svg{display:block;width:min(100vw,100vh);height:auto;box-shadow:0 20px 70px #173b3424}</style>${svg}</html>`;
+  return `<!doctype html><html lang="${esc(scene.language || "en")}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(scene.title || "Product scene")}</title><style>html,body{margin:0;min-height:100%;background:#e6e8e4;display:grid;place-items:center}svg{display:block;width:min(100vw,100vh);height:auto;box-shadow:0 20px 70px #173b3424}</style>${svg}</html>`;
 }

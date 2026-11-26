@@ -1,6 +1,12 @@
 import { assertScene, validateScene } from "../src/scene.mjs";
 import { renderSvg } from "../src/render.mjs";
 
+import { preferredLanguage, rememberLanguage, translate } from "./i18n.mjs";
+
+let language = preferredLanguage();
+const t = (english) => translate(english, language);
+let exampleSnapshot = null;
+let exampleRequest = 0;
 let scene;
 let selectedId = null;
 let drag = null;
@@ -26,8 +32,11 @@ function update() {
   $("#canvas-size").textContent =
     `${scene.canvas.width} × ${scene.canvas.height} px`;
   $("#evidence-text").textContent =
-    scene.evidence || "使用真实商品时，请核对每项功能、规格和素材使用权。";
-  $("#layer-count").textContent = `${scene.elements.length} 个`;
+    scene.evidence ||
+    t(
+      "Check feature claims, specifications and image permissions before publishing.",
+    );
+  $("#layer-count").textContent = `${scene.elements.length}`;
   $("#layers").innerHTML = scene.elements
     .map(
       (e) =>
@@ -45,26 +54,27 @@ function update() {
 function renderInspector() {
   const e = chosen();
   if (!e) {
-    $("#inspector").innerHTML = '<div class="empty-state">尚未选择元素</div>';
+    $("#inspector").innerHTML =
+      `<div class="empty-state">${t("No element selected")}</div>`;
     return;
   }
   const field = (key, label, type = "number") =>
     `<div><label for="prop-${key}">${label}</label><input id="prop-${key}" data-prop="${key}" type="${type}" value="${safe(e[key] ?? "")}"></div>`;
-  let html = `<div><span class="eyebrow">${safe(e.type.toUpperCase())}</span><h3>${safe(e.id)}</h3></div>`;
+  let html = `<div><span class="eyebrow">${safe(t(e.type).toUpperCase())}</span><h3>${safe(e.id)}</h3></div>`;
   if ("text" in e)
-    html += `<div><label for="prop-text">文案</label><textarea id="prop-text" data-prop="text">${safe(e.text)}</textarea></div>`;
-  html += `<div class="prop-grid">${field("x", "X 坐标")}${field("y", "Y 坐标")}`;
-  if ("width" in e) html += field("width", "宽度");
-  if ("height" in e) html += field("height", "高度");
-  if ("fontSize" in e) html += field("fontSize", "字号");
+    html += `<div><label for="prop-text">${t("Text")}</label><textarea id="prop-text" data-prop="text">${safe(e.text)}</textarea></div>`;
+  html += `<div class="prop-grid">${field("x", t("X position"))}${field("y", t("Y position"))}`;
+  if ("width" in e) html += field("width", t("Width"));
+  if ("height" in e) html += field("height", t("Height"));
+  if ("fontSize" in e) html += field("fontSize", t("Font size"));
   if (e.type === "callout")
-    html += field("targetX", "指向 X") + field("targetY", "指向 Y");
+    html += field("targetX", t("Target X")) + field("targetY", t("Target Y"));
   html += "</div>";
   if (e.type === "text" || e.type === "callout")
-    html += field("color", "文字颜色", "color");
+    html += field("color", t("Text color"), "color");
   if (e.type === "rect" || e.type === "ellipse")
-    html += field("fill", "填充颜色", "color");
-  html += '<button id="delete-element" class="danger">删除元素</button>';
+    html += field("fill", t("Fill"), "color");
+  html += `<button id="delete-element" class="danger">${t("Delete element")}</button>`;
   $("#inspector").innerHTML = html;
 }
 
@@ -78,11 +88,23 @@ function setScene(value) {
   update();
 }
 
-async function loadExample() {
-  const response = await fetch("../examples/luma-lamp.json");
-  if (!response.ok) throw new Error("案例加载失败");
-  setScene(await response.json());
-  status("已载入示例场景");
+async function loadExample(keepEdits = false) {
+  const request = ++exampleRequest;
+  const originalScene = scene;
+  const originalContent = JSON.stringify(scene);
+  const file = language === "zh-CN" ? "luma-lamp.zh-CN.json" : "luma-lamp.json";
+  const response = await fetch(new URL("../examples/" + file, import.meta.url));
+  if (!response.ok) throw new Error(t("Could not load the example."));
+  const example = await response.json();
+  if (request !== exampleRequest) return;
+  if (
+    keepEdits &&
+    (scene !== originalScene || JSON.stringify(scene) !== originalContent)
+  )
+    return;
+  setScene(example);
+  exampleSnapshot = JSON.stringify(scene);
+  status(t("Example loaded."));
 }
 
 function download(name, blob) {
@@ -99,7 +121,7 @@ async function portableScene() {
   for (const e of copy.elements) {
     if (e.type !== "image" || e.src.startsWith("data:")) continue;
     const response = await fetch(e.src);
-    if (!response.ok) throw new Error(`无法读取图片：${e.src}`);
+    if (!response.ok) throw new Error(`${t("Could not read image")}: ${e.src}`);
     const blob = await response.blob();
     e.src = await new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -119,7 +141,9 @@ $("#file-input").addEventListener("change", async (event) => {
   if (!file) return;
   try {
     setScene(JSON.parse(await file.text()));
-    status("已导入场景");
+    exampleSnapshot = null;
+    ++exampleRequest;
+    status(t("Scene imported."));
   } catch (error) {
     status(error.message);
   }
@@ -159,7 +183,7 @@ $("#save-svg").addEventListener("click", async () => {
       "scenebloom.svg",
       new Blob([renderSvg(await portableScene())], { type: "image/svg+xml" }),
     );
-    status("SVG 已导出");
+    status(t("SVG exported."));
   } catch (error) {
     status(error.message);
   }
@@ -174,7 +198,7 @@ $("#save-png").addEventListener("click", async () => {
     const image = new Image();
     await new Promise((resolve, reject) => {
       image.onload = resolve;
-      image.onerror = () => reject(new Error("图片渲染失败"));
+      image.onerror = () => reject(new Error(t("Could not render the image.")));
       image.src = url;
     });
     const canvas = document.createElement("canvas");
@@ -185,9 +209,9 @@ $("#save-png").addEventListener("click", async () => {
     const blob = await new Promise((resolve) =>
       canvas.toBlob(resolve, "image/png"),
     );
-    if (!blob) throw new Error("PNG 导出失败");
+    if (!blob) throw new Error(t("PNG export failed."));
     download("scenebloom.png", blob);
-    status("PNG 已导出");
+    status(t("PNG exported."));
   } catch (error) {
     status(error.message);
   }
@@ -255,7 +279,7 @@ $("#add-text").addEventListener("click", () => {
     type: "text",
     x: scene.canvas.width * 0.2,
     y: scene.canvas.height * 0.5,
-    text: "新文本",
+    text: t("New text"),
     fontSize: 42,
     weight: 600,
     color: "#173B34",
@@ -273,7 +297,7 @@ $("#add-callout").addEventListener("click", () => {
     height: 72,
     targetX: scene.canvas.width * 0.5,
     targetY: scene.canvas.height * 0.5,
-    text: "功能亮点",
+    text: t("Key feature"),
     fontSize: 25,
     fill: "#FFFFFF",
     color: "#173B34",
@@ -323,4 +347,29 @@ $("#stage").addEventListener("pointerup", () => {
 $("#stage").addEventListener("pointercancel", () => {
   drag = null;
 });
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.title = t("SceneBloom · Scene editor");
+  const selector = $("#language");
+  selector.value = language;
+  selector.setAttribute("aria-label", t("Language"));
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const key = node.dataset.i18n || node.textContent;
+    node.dataset.i18n = key;
+    node.textContent = t(key);
+  });
+  $("#status").textContent = "";
+  if (scene) update();
+}
+
+$("#language").addEventListener("change", (event) => {
+  language = event.target.value;
+  rememberLanguage(language);
+  ++exampleRequest;
+  applyLanguage();
+  if (!scene || JSON.stringify(scene) === exampleSnapshot) {
+    loadExample(true).catch((error) => status(error.message));
+  }
+});
+applyLanguage();
 loadExample().catch((error) => status(error.message));
