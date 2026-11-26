@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Scenes"
+  short_description: "把产品功能、装修方案和广告卖点标在图片上，生成可编辑的场景图"
+  default_prompt: "用 $product-scenes 把我提供的图片和卖点做成一张带标注的场景图。"

@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "title": "LUMA 01 概念台灯展示",
+  "description": "用场景画面展示一款虚构台灯的造型与三个演示卖点。",
+  "scenario": "ecommerce",
+  "evidence": "本案例为虚构产品，文案仅用于演示。真实商品应核对规格和功能。",
+  "canvas": { "width": 1200, "height": 1200, "background": "#F4F0E8" },
+  "elements": [
+    {
+      "id": "brand",
+      "type": "text",
+      "x": 80,
+      "y": 76,
+      "text": "LUMA / HOME",
+      "fontSize": 24,
+      "weight": 700,
+      "letterSpacing": 5,
+      "color": "#44685B"
+    },
+    {
+      "id": "top-rule",
+      "type": "line",
+      "x": 80,
+      "y": 102,
+      "x2": 1120,
+      "y2": 102,
+      "stroke": "#C7D0C4",
+      "strokeWidth": 2
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "x": 80,
+      "y": 185,
+      "text": "让光，恰到好处。",
+      "fontSize": 64,
+      "weight": 700,
+      "color": "#183B34"
+    },
+    {
+      "id": "subhead",
+      "type": "text",
+      "x": 83,
+      "y": 235,
+      "text": "LUMA 01  ·  场景功能图解",
+      "fontSize": 25,
+      "color": "#648075"
+    },
+    {
+      "id": "sun-disc",
+      "type": "ellipse",
+      "x": 208,
+      "y": 293,
+      "width": 788,
+      "height": 788,
+      "fill": "#E6E7D7"
+    },
+    {
+      "id": "inner-disc",
+      "type": "ellipse",
+      "x": 267,
+      "y": 352,
+      "width": 670,
+      "height": 670,
+      "fill": "#ECEBDC"
+    },
+    {
+      "id": "floor",
+      "type": "line",
+      "x": 105,
+      "y": 1024,
+      "x2": 1095,
+      "y2": 1024,
+      "stroke": "#BCC9B9",
+      "strokeWidth": 3
+    },
+    {
+      "id": "lamp",
+      "type": "image",
+      "x": 238,
+      "y": 288,
+      "width": 724,
+      "height": 764,
+      "src": "../assets/luma-lamp.svg",
+      "shadow": true
+    },
+    {
+      "id": "feature-shade",
+      "type": "callout",
+      "x": 784,
+      "y": 398,
+      "width": 314,
+      "height": 76,
+      "targetX": 692,
+      "targetY": 461,
+      "text": "柔和漫射灯罩",
+      "fontSize": 25,
+      "fill": "#FFFFFF",
+      "color": "#244A40",
+      "stroke": "#6C927A"
+    },
+    {
+      "id": "feature-dim",
+      "type": "callout",
+      "x": 98,
+      "y": 670,
+      "width": 250,
+      "height": 76,
+      "targetX": 503,
+      "targetY": 705,
+      "text": "三档亮度",
+      "fontSize": 25,
+      "fill": "#FFFFFF",
+      "color": "#244A40",
+      "stroke": "#6C927A"
+    },
+    {
+      "id": "feature-touch",
+      "type": "callout",
+      "x": 783,
+      "y": 826,
+      "width": 315,
+      "height": 76,
+      "targetX": 600,
+      "targetY": 903,
+      "text": "轻触调光",
+      "fontSize": 25,
+      "fill": "#FFFFFF",
+      "color": "#244A40",
+      "stroke": "#6C927A"
+    },
+    {
+      "id": "footer-rule",
+      "type": "line",
+      "x": 80,
+      "y": 1106,
+      "x2": 1120,
+      "y2": 1106,
+      "stroke": "#C7D0C4",
+      "strokeWidth": 2
+    },
+    {
+      "id": "footer",
+      "type": "text",
+      "x": 80,
+      "y": 1154,
+      "text": "DESIGNED FOR QUIETER EVENINGS",
+      "fontSize": 19,
+      "weight": 700,
+      "letterSpacing": 3,
+      "color": "#648075"
+    },
+    {
+      "id": "demo-note",
+      "type": "text",
+      "x": 1120,
+      "y": 1154,
+      "text": "概念演示",
+      "fontSize": 18,
+      "align": "end",
+      "color": "#7B8D80"
+    }
+  ]
+}
