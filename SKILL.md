@@ -1,10 +1,10 @@
 ---
-name: product-scenes
-description: Product Scenes。用图片和标注展示产品功能、装修方案或广告卖点，生成可编辑的场景图。Create editable, labeled graphics for ecommerce listings, interior concepts and advertisements.
+name: scenebloom
+description: SceneBloom。用图片和标注展示产品功能、装修方案或广告卖点，生成可编辑的场景图。Create editable, labeled graphics for ecommerce listings, interior concepts and advertisements.
 license: MIT
 ---
 
-# Product Scenes
+# SceneBloom
 
 Turn product information and user-provided visual assets into a clear, editable scene. The canonical source is a versioned JSON scene; the rendered SVG, HTML, and PNG are derivatives.
 

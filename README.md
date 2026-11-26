@@ -1,6 +1,6 @@
-# Product Scenes
+# SceneBloom
 
-用一张场景图讲清楚产品怎么用、有哪些特点。给 Product Scenes 一张产品照片和一份卖点清单，它会把产品、使用环境和功能说明编排在同一张图中。你可以拖动标注、修改文案，再导出商品功能图、装修方案图或广告图。
+用一张场景图讲清楚产品怎么用、有哪些特点。给 SceneBloom（映景）一张产品照片和一份卖点清单，它会把产品、使用环境和功能说明编排在同一张图中。你可以拖动标注、修改文案，再导出商品功能图、装修方案图或广告图。
 
 ![虚构台灯 LUMA 01 的功能展示案例](examples/luma-lamp.png)
 
@@ -8,14 +8,12 @@
 
 ## 快速开始
 
-需要 Node.js 20 或更新版本。项目没有第三方运行依赖。
+下载并解压[最新技能包](https://github.com/H8AB/scenebloom/releases/latest/download/scenebloom.zip)。本地编辑器需要 Node.js 20 或更新版本，没有第三方运行依赖。
 
 ```bash
-cd product-scenes
+cd scenebloom
 npm run preview
 ```
-
-先下载并解压本仓库，或从 GitHub 克隆到本地，再执行上述命令。
 
 打开终端显示的 `http://127.0.0.1:4173`。编辑器会加载案例；可以点击元素修改文案和坐标，在画布上拖动，切换画幅、背景色，导入 JSON 或图片，然后导出 PNG、SVG、JSON。网页需要通过 HTTP 打开，不能直接以 `file://` 打开。
 
@@ -31,14 +29,14 @@ node scripts/render.mjs --scene examples/luma-lamp.json --out demo-output
 
 完整复制本仓库文件夹，保留 `SKILL.md`、`src/`、`scripts/`、`references/` 和案例素材。各平台的技能发现或上传入口不同：
 
-- **Codex**：将文件夹放入项目的 `.agents/skills/product-scenes/`，或用户级 `~/.agents/skills/product-scenes/`。参考 [Codex 技能说明](https://developers.openai.com/plugins/concepts/skills)。
-- **Claude Code**：将文件夹放入 `.claude/skills/product-scenes/` 或 `~/.claude/skills/product-scenes/`。参考 [Claude Code 技能说明](https://code.claude.com/docs/en/skills)。
+- **Codex**：将文件夹放入项目的 `.agents/skills/scenebloom/`，或用户级 `~/.agents/skills/scenebloom/`。参考 [Codex 技能说明](https://developers.openai.com/plugins/concepts/skills)。
+- **Claude Code**：将文件夹放入 `.claude/skills/scenebloom/` 或 `~/.claude/skills/scenebloom/`。参考 [Claude Code 技能说明](https://code.claude.com/docs/en/skills)。
 - **WorkBuddy**：通过技能页上传整个文件夹或 ZIP。参考 [WorkBuddy 技能说明](https://free-plat-test.qcloudcdn.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。
-- **Claude 网页端 / ChatGPT 网页端**：在账号支持自定义技能时，上传以 `product-scenes/` 为顶层目录的 ZIP；具体可用性以账号和工作区设置为准。参考 [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) 与 [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) 帮助文档。
+- **Claude 网页端 / ChatGPT 网页端**：在账号支持自定义技能时，上传以 `scenebloom/` 为顶层目录的 ZIP；具体可用性以账号和工作区设置为准。参考 [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) 与 [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) 帮助文档。
 
 安装后可以从 **Show My Product** 开始，把产品资料和展示要求一起发给智能体。
 
-> Show My Product — 用 Product Scenes 为这款台灯做一张 1200 × 1200 的商品展示图。请把三项已核实的功能标在对应位置，并导出可编辑的原稿和 PNG。
+> Show My Product — 用 SceneBloom 为这款台灯做一张 1200 × 1200 的商品展示图。请把三项已核实的功能标在对应位置，并导出可编辑的原稿和 PNG。
 
 ## 接入自己的 AI 网页应用
 

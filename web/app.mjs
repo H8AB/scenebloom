@@ -149,14 +149,14 @@ $("#image-input").addEventListener("change", async (event) => {
 });
 $("#save-json").addEventListener("click", () =>
   download(
-    "product-scenes.json",
+    "scenebloom.json",
     new Blob([JSON.stringify(scene, null, 2)], { type: "application/json" }),
   ),
 );
 $("#save-svg").addEventListener("click", async () => {
   try {
     download(
-      "product-scenes.svg",
+      "scenebloom.svg",
       new Blob([renderSvg(await portableScene())], { type: "image/svg+xml" }),
     );
     status("SVG 已导出");
@@ -186,7 +186,7 @@ $("#save-png").addEventListener("click", async () => {
       canvas.toBlob(resolve, "image/png"),
     );
     if (!blob) throw new Error("PNG 导出失败");
-    download("product-scenes.png", blob);
+    download("scenebloom.png", blob);
     status("PNG 已导出");
   } catch (error) {
     status(error.message);
