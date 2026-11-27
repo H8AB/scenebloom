@@ -100,7 +100,13 @@ button.primary:hover {
   gap: 8px;
   align-items: center;
   flex-wrap: wrap;
+  position: relative;
 }
+.advanced-actions { position: relative; }
+.advanced-actions summary { cursor: pointer; list-style: none; border: 1px solid #d2ded4; background: #f7faf7; border-radius: 9px; padding: 10px 13px; font-size: 13px; font-weight: 650; }
+.advanced-actions summary::-webkit-details-marker { display: none; }
+.advanced-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; display: grid; gap: 7px; width: 210px; background: white; border: 1px solid #d2ded4; border-radius: 12px; padding: 10px; box-shadow: 0 12px 28px #173b3422; }
+.advanced-menu button, .advanced-menu .button { width: 100%; margin: 0; justify-content: flex-start; }
 .top-actions .quiet {
   background: #f7faf7;
 }
@@ -307,6 +313,8 @@ button.primary:hover {
   display: grid;
   gap: 14px;
 }
+.advanced-properties { border-top: 1px solid #e4ebe4; padding-top: 12px; }
+.advanced-properties summary { cursor: pointer; color: #466458; font-size: 12px; margin-bottom: 12px; }
 .empty-state {
   padding: 44px 14px;
   border: 1px dashed #d4e1d5;

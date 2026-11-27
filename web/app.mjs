@@ -60,20 +60,22 @@ function renderInspector() {
   }
   const field = (key, label, type = "number") =>
     `<div><label for="prop-${key}">${label}</label><input id="prop-${key}" data-prop="${key}" type="${type}" value="${safe(e[key] ?? "")}"></div>`;
-  let html = `<div><span class="eyebrow">${safe(t(e.type).toUpperCase())}</span><h3>${safe(e.id)}</h3></div>`;
+  let html = `<div><span class="eyebrow">${safe(t(e.type))}</span><h3>${safe(t("Edit selected item"))}</h3></div>`;
   if ("text" in e)
     html += `<div><label for="prop-text">${t("Text")}</label><textarea id="prop-text" data-prop="text">${safe(e.text)}</textarea></div>`;
-  html += `<div class="prop-grid">${field("x", t("X position"))}${field("y", t("Y position"))}`;
+  if (e.type === "image")
+    html += `<label class="button" for="replace-image-input">${t("Replace image")}<input id="replace-image-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></label>`;
+  if (e.type === "text" || e.type === "callout")
+    html += field("color", t("Text color"), "color");
+  if (e.type === "rect" || e.type === "ellipse")
+    html += field("fill", t("Fill"), "color");
+  html += `<details class="advanced-properties"><summary>${t("Fine positioning")}</summary><div class="prop-grid">${field("x", t("X position"))}${field("y", t("Y position"))}`;
   if ("width" in e) html += field("width", t("Width"));
   if ("height" in e) html += field("height", t("Height"));
   if ("fontSize" in e) html += field("fontSize", t("Font size"));
   if (e.type === "callout")
     html += field("targetX", t("Target X")) + field("targetY", t("Target Y"));
-  html += "</div>";
-  if (e.type === "text" || e.type === "callout")
-    html += field("color", t("Text color"), "color");
-  if (e.type === "rect" || e.type === "ellipse")
-    html += field("fill", t("Fill"), "color");
+  html += "</div></details>";
   html += `<button id="delete-element" class="danger">${t("Delete element")}</button>`;
   $("#inspector").innerHTML = html;
 }
@@ -271,6 +273,19 @@ $("#inspector").addEventListener("click", (event) => {
     selectedId = null;
     update();
   }
+});
+$("#inspector").addEventListener("change", async (event) => {
+  if (event.target.id !== "replace-image-input") return;
+  const file = event.target.files[0], element = chosen();
+  if (!file || element?.type !== "image") return;
+  element.src = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+  update();
+  status(t("Image replaced."));
 });
 $("#add-text").addEventListener("click", () => {
   const id = `text-${Date.now()}`;
