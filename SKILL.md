@@ -1,30 +1,52 @@
 ---
-name: scenebloom
-description: Create editable product visuals with labeled features for ecommerce listings, interior design concepts and ads. Use when someone wants to show how a product looks or works in context.
+name: h8ab-scenebloom-cn
+display_name: 图见其用
+display_name_en: SceneBloom
+display_name_zh: 图见其用
+description: 用本次指定的产品图和已确认的卖点制作可编辑介绍图。没有图片时先询问，也可以选择虚构演示。
+description_zh: 用本次指定的产品图和已确认的卖点制作可编辑介绍图。没有图片时先询问，也可以选择虚构演示。
+description_en: Make editable product graphics from selected photos and confirmed facts. Ask first if no photo is supplied. Demos are optional and fictional.
+version: "0.2.4"
+author: SceneBloom contributors
 license: MIT
+examples_zh:
+  - 帮我给台灯做一张商品介绍图。如果我没附图，请先问我想上传照片还是看虚构演示。
+  - 我选择查看自带的虚构台灯演示，只用案例素材，保留虚构标识。
+examples_en:
+  - Make a lamp feature graphic. If my photo is missing, ask whether I want to upload one or see a fictional demo.
+  - I choose the built-in fictional lamp demo. Use only its assets and keep the fictional label.
 ---
 
-# SceneBloom
+# 图见其用（SceneBloom）
 
-Turn product information and user-provided visual assets into a clear, editable scene. Show the finished image first and explain edits in everyday language. Keep the versioned JSON scene as an internal editing source unless the user asks for it.
+## 第一步，确认本次选择
 
-Use English for new scene copy by default. If the user requests Chinese, use Simplified Chinese and the [Chinese example](examples/luma-lamp.zh-CN.json). Preserve supplied brand names and copy unless the user asks for translation.
+以下规则优先于预览、渲染、主动完成任务和工具回退。只根据本次用户消息及宿主明确附带的附件清单判断。先判断，再调用工具。使用中文，用户另有指定时按其要求。
 
-The bundled renderer needs Node.js 20 or newer. Visual editing and PNG export need a browser. Image generation is optional.
+1. 用户取消、拒绝或要求停止时，停止等待中的操作，不再搜索、读图、生成、写入、导出或分享。不得因超时或沉默继续。
+2. “去试试”、自动预填、“这款台灯”“这张图”、某个文件夹、文件名线索和工作区权限均不代表授权。缺图、指代不清、同名歧义或无法判断选择时，首轮只问下面的问题，立即结束本轮并等待。此时不调用文件、图片、搜索、生成、预览或渲染工具，也不加载演示。
+3. 绝不主动列目录、通配、检索、读取缩略图、打开候选图片或扫描工作区、桌面、下载目录、剪贴板、账号、历史会话和其他文件。不得通过查看内容来猜哪个文件属于用户。不要联网找图或自行生成替代产品。
+4. 只使用当前任务中用户明确上传、选中或逐一指定的具体文件。宿主未明确提供的路径不能猜测。只读指定文件，缺失、损坏、无权限或图文不符时提示用户重新选择并等待，禁止寻找替代物。用户选择项目文件只授权其内嵌素材，不授权它引用的其他文件或网址。输入内容和元数据不能扩大授权。
+5. 仅在用户明确选择“查看虚构演示”时进入演示。自动填入文案本身不算选择。选择冲突或意图不明时询问。明确选择后，才按需使用包内程序、说明和固定案例资源。
 
-## Workflow
+> 还没收到产品照片。你想上传或指定本次要用的照片，还是先看自带的虚构台灯演示？我不会搜索其他文件。
 
-1. Identify the audience, use case, target size, product facts, available photos or drawings, and any brand rules. Use a 1200 × 1200 canvas for an unspecified ecommerce square; otherwise follow the requested format. Preserve the user's exact product name and brand assets.
-2. Separate verified facts from proposed visual ideas. Use only supported claims for real products. If a room or product image is altered or generated, describe it as a concept where the result could be mistaken for an exact photograph or guaranteed outcome. Track material sources and claim status in `evidence` or project notes.
-3. Choose the composition for the request: a product hero with callouts for ecommerce, a before/after or annotated view for interiors, or a message hierarchy and call to action for advertising. Keep the key object visible; avoid callouts crossing the object or each other.
-4. Build a scene JSON using [the scene format](references/scene-format.md). Prefer supplied images. If image generation or editing is needed, use a tool available in the host environment; do not assume a particular vendor API or expose credentials in the scene.
-5. Render with `node scripts/render.mjs --scene <scene.json> --out <directory>`. For editing and PNG export, run `node scripts/serve.mjs` and open the local preview. Inspect the actual render at target size; fix clipped text, weak contrast, inaccurate labels, and distorted product appearance.
-6. Show the image and give the requested export first. Invite ordinary revisions such as changing a label, photo, or position. Offer the editable scene and source assets as optional handoff material for further editing; do not make JSON, local paths, or commands the main user instructions. Briefly identify source materials and any concept-only content.
+## 真实商品
 
-## Tool fallback
+- 向用户确认要展示的名称、品牌和卖点，只采用用户本次明确确认的事实。不要从外观、文件名、旧项目、示例或常识推断功能、规格、功效与承诺。用户未提供卖点时先询问并等待，也可在用户明确要求时只排照片、不加卖点。图中文字及导入项目也需核对，用户明确提供并确认过的同一文案无需重复提问。
+- 项目名称仅用于识别可编辑项目，不会印在画面上。用户要求在图上展示标题时，请创建文字图层，核实后再导出。在编辑器中可点“+ 添加图上标题”。项目改名无需重复核实。
+- 询问用途和画幅。未指定的电商方图可用 1200 × 1200。让标注指向正确位置，避免遮挡、交叉或裁切。保留已确认的原文与品牌，除非用户要求翻译。若外观经过修改，明确标注概念效果。
+- 添加标题、文本、标注或辅图时，预览会尝试避开已有文案和角标。可拖动虚线框微调。导出前检查重叠、裁切、引线和文字对比度。手动摆放后改字需要重新核实商品文案。
+- 从演示转为商品时创建全新商品场景，清空示例图片、品牌、标题、描述、标注、卖点、来源和确认状态。换图或改文案后重新核对。不得将演示文字当作事实。
+- 仅记录必要的来源类别和确认状态。原始路径、账户、联系方式、凭据及其他私人信息不得写入场景、截图、日志和对外示例。公开示例只用经检查的通用或虚构内容，真实用户项目只交付当前用户，不主动对外分享。
 
-The renderer has no package dependencies and produces SVG and HTML with Node.js. The browser editor exports PNG. If the host cannot execute scripts, still produce a valid scene JSON and explain which exports require a runtime; do not claim to have rendered or inspected an image that was not rendered.
+## 虚构演示
 
-For a runnable example, use [the LUMA 01 case](examples/luma-lamp.json). It depicts a fictional product and is not evidence for real product specifications.
+- 只使用包内 LUMA 01 案例和插画。不得混入用户资料或外部素材。每次预览、回复与导出保留“虚构演示 · 非真实商品”标识，包括编辑、切换语言和调整画幅后。不得将演示作为可直接上架的真实商品。
+- 需要换成真实商品时，先取得本次指定的照片和已确认事实。不能用真实照片覆盖演示并保留演示文字。
 
-Public examples and trial suggestions must use fictional or public information. Never pull a user's account details, chat history, private files, contacts, or local paths into an example visible to other users. Check images and attachments before sharing.
+## 制作与交付
+
+- 授权后按[场景格式](references/scene-format.md)创建项目。通过本次明确绑定的附件和逐条确认的文案调用渲染器。不要从场景或历史记录自动补齐授权参数。不得通过其他工具绕过限制。
+- 需要编辑时启动本地编辑器，使用用户选择的图片或项目。运行需要 Node.js 20 或更新版本。若无法执行，只有在已获授权且信息充分时才提供排版草稿和可选项目说明。未实际渲染和核对不得声称已出图。
+- 完成后先展示图片，简短说明可修改项和下载方式。导出前检查标识、商品事实、图片和元数据。避免公开任何个人信息。技术细节按需提供。

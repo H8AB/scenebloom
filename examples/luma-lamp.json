@@ -1,6 +1,7 @@
 {
+  "mode": "demo",
   "version": 1,
-  "title": "LUMA 01 table lamp",
+  "title": "Fictional demo · LUMA 01 table lamp",
   "description": "A concept lamp with three labeled features.",
   "scenario": "ecommerce",
   "evidence": "LUMA 01 is a fictional lamp. Its features and illustration were created for this example.",
@@ -153,16 +154,6 @@
       "weight": 700,
       "letterSpacing": 3,
       "color": "#648075"
-    },
-    {
-      "id": "demo-note",
-      "type": "text",
-      "x": 1120,
-      "y": 1154,
-      "text": "Design concept",
-      "fontSize": 18,
-      "align": "end",
-      "color": "#7B8D80"
     }
   ],
   "language": "en"

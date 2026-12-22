@@ -1,4 +1,4 @@
 interface:
-  display_name: "SceneBloom"
-  short_description: "Turn product photos into editable feature graphics"
-  default_prompt: "Use $scenebloom to turn my product photo and feature list into a labeled scene."
+  display_name: "图见其用"
+  short_description: "用本次指定的图片与已确认的卖点制作商品图"
+  default_prompt: "帮我给台灯做一张商品介绍图。如果我没附图，请先问我想上传照片还是看虚构演示。"

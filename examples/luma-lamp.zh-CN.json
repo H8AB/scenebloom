@@ -1,6 +1,7 @@
 {
+  "mode": "demo",
   "version": 1,
-  "title": "LUMA 01 概念台灯展示",
+  "title": "虚构演示 · LUMA 01 概念台灯",
   "description": "用场景画面展示一款虚构台灯的造型与三个演示卖点。",
   "scenario": "ecommerce",
   "evidence": "本案例为虚构产品，文案仅用于演示。真实商品应核对规格和功能。",
@@ -153,16 +154,6 @@
       "weight": 700,
       "letterSpacing": 3,
       "color": "#648075"
-    },
-    {
-      "id": "demo-note",
-      "type": "text",
-      "x": 1120,
-      "y": 1154,
-      "text": "概念演示",
-      "fontSize": 18,
-      "align": "end",
-      "color": "#7B8D80"
     }
   ],
   "language": "zh-CN"

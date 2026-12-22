@@ -1,21 +1,9 @@
-# LUMA 01 table lamp
+# LUMA 01 · Fictional demo · Not a real product
 
-**English** · [简体中文](luma-lamp.zh-CN.md)
+[简体中文](luma-lamp.zh-CN.md) · [Editable demo](luma-lamp.json) · [PNG](luma-lamp.png) · [SVG](luma-lamp-rendered.svg)
 
-![LUMA 01 concept lamp with three feature labels](luma-lamp.png)
+The illustration, LUMA / HOME brand, diffuser, three brightness settings and touch dimmer are fictional examples. Choose the demo to edit the 1200 × 1200 layout. The notice stays visible. Selecting a product photo from the demo starts a new project after confirmation.
 
-This 1200 × 1200 product graphic pairs a fictional table lamp with three callouts. The shade label points to the diffuser, the brightness label points into the pool of light, and the touch dimmer label points to the control on the stem. The illustration and feature list were created for this example.
+Click the existing headline to edit it. To try a second heading, add a heading to the image and drag inside the dashed box. The export keeps the fictional notice and omits the selection guide.
 
-## Edit the example
-
-1. Run `npm run preview` from the project folder and open the local address.
-2. Select **Touch dimmer** in the layer list to edit the label or move its target. Drag the box on the canvas to reposition it.
-3. Choose **Export PNG** for a square product image, **Export SVG** for vector output, or **Save JSON** to keep your edits.
-
-To reproduce the SVG and HTML from the original scene, run:
-
-```sh
-node scripts/render.mjs --scene examples/luma-lamp.json --out demo-output
-```
-
-[Editable scene](luma-lamp.json) · [Rendered SVG](luma-lamp-rendered.svg) · [PNG](luma-lamp.png) · [Source illustration](../assets/luma-lamp.svg)
+Only after choosing the demo, run `node scripts/render.mjs --demo en --out demo-output` to create SVG and HTML.

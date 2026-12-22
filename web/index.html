@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SceneBloom · Scene editor</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
@@ -12,7 +13,7 @@
         <span class="brand-mark">S</span>
         <div>
           <strong><span data-i18n>SceneBloom</span></strong
-          ><small><span data-i18n>Scene editor</span></small>
+          ><small><span data-i18n>Scene editor</span> · v0.2.4</small>
         </div>
       </div>
       <div class="top-actions">
@@ -20,13 +21,14 @@
           <option value="en" lang="en">English</option>
           <option value="zh-CN" lang="zh-CN">简体中文</option>
         </select>
-        <button id="save-png" class="primary">
+        <button id="stop" hidden><span data-i18n>Cancel task</span></button>
+        <button id="save-png" hidden class="primary">
           <span data-i18n>Download image</span>
         </button>
-        <details class="advanced-actions">
+        <details class="advanced-actions" hidden>
           <summary><span data-i18n>More options</span></summary>
           <div class="advanced-menu">
-            <button id="open-example" class="quiet"><span data-i18n>Reset example</span></button>
+            <button id="open-example" class="quiet"><span data-i18n>View fictional demo</span></button>
             <label class="button quiet"><span data-i18n>Open editable project</span><input id="file-input" type="file" accept="application/json,.json" hidden /></label>
             <button id="save-json" class="quiet"><span data-i18n>Save editable project</span></button>
             <button id="save-svg" class="quiet"><span data-i18n>Export SVG</span></button>
@@ -34,28 +36,45 @@
         </details>
       </div>
     </header>
-    <main class="layout">
+    <section id="welcome" aria-labelledby="question">
+      <div class="start-card">
+        <div class="start-mark" aria-hidden="true">
+          <svg viewBox="0 0 96 72" width="96" height="72" fill="none">
+            <rect x="18" y="12" width="60" height="45" rx="7" transform="rotate(-12 48 35)" fill="#c0d7c3"/>
+            <rect x="25" y="18" width="60" height="45" rx="7" fill="#fff" stroke="#285441" stroke-width="2"/>
+            <circle cx="42" cy="33" r="6" fill="#f1b560"/>
+            <path d="m29 55 13-11 8 6 14-16 17 19v5H29z" fill="#75a583"/>
+          </svg>
+        </div>
+        <h1 id="question" data-i18n>How would you like to start?</h1>
+        <p data-i18n>No product photo yet. Select a photo or try a fictional demo.</p>
+        <button id="start-photo" class="primary" data-i18n>Choose my product photo</button>
+        <span class="formats">PNG · JPEG · WebP</span>
+        <button id="start-demo" data-i18n>View fictional demo</button>
+        <button id="start-project" class="link" data-i18n>Open editable project</button>
+        <p class="trust" data-i18n>Only the files you choose will be used. No folder searches.</p>
+        <div role="status" id="start-status"></div>
+      </div>
+    </section>
+    <input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+    <main class="layout" hidden>
       <aside class="left-panel">
         <div class="section-head">
           <h1><span data-i18n>Canvas</span></h1>
           <p><span data-i18n>Click text or labels in the picture to edit them. Drag anything to move it.</span></p>
         </div>
         <div class="field">
-          <label for="scene-title"><span data-i18n>Scene title</span></label
-          ><input id="scene-title" type="text" />
+          <label for="scene-title" data-i18n>Project name (off canvas)</label>
+          <input id="scene-title" type="text" aria-describedby="name-help" autocomplete="off" />
+          <p id="name-help" data-i18n>Saved only in the editable project.</p>
+          <button id="add-heading" type="button" data-i18n>+ Add a heading to the image</button>
         </div>
         <div class="field">
           <label for="scene-ratio"><span data-i18n>Aspect ratio</span></label
           ><select id="scene-ratio">
-            <option value="1200x1200">
-              <span data-i18n>1:1 · Product listing</span>
-            </option>
-            <option value="1200x1500">
-              <span data-i18n>4:5 · Social ad</span>
-            </option>
-            <option value="1600x900">
-              <span data-i18n>16:9 · Banner</span>
-            </option>
+            <option data-i18n value="1200x1200">1:1 · Product listing</option>
+            <option data-i18n value="1200x1500">4:5 · Social ad</option>
+            <option data-i18n value="1600x900">16:9 · Banner</option>
           </select>
         </div>
         <div class="field">
@@ -76,12 +95,16 @@
             ><input
               id="image-input"
               type="file"
-              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              accept="image/png,image/jpeg,image/webp"
               hidden
           /></label>
         </div>
       </aside>
       <section class="stage-wrap">
+        <div class="mode-strip">
+          <strong id="mode"></strong>
+          <button id="switch-photo" data-i18n>Start with a new product</button>
+        </div>
         <div class="stage-top">
           <span class="stage-label"
             ><span class="live-dot"></span><span data-i18n>Preview</span></span
@@ -90,9 +113,13 @@
         <div id="stage" class="stage"></div>
         <div class="stage-bottom">
           <span
-            ><span data-i18n>Select an element and drag to move it.</span></span
+            ><span id="move-hint" role="status" data-i18n>Select an element and drag to move it.</span></span
           ><span id="status" role="status"></span>
         </div>
+        <label class="review" hidden>
+          <input id="confirm" type="checkbox" />
+          <span data-i18n>I have verified all text and callouts on this image.</span>
+        </label>
       </section>
       <aside class="right-panel">
         <div class="section-head compact">

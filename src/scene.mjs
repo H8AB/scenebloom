@@ -1,3 +1,4 @@
+import { LAMP, SLOT, isRaster } from "./materials.mjs";
 export const SCENE_VERSION = 1;
 export const ELEMENT_TYPES = [
   "rect",
@@ -16,6 +17,10 @@ export function validateScene(input) {
   const errors = [];
   if (!input || typeof input !== "object" || Array.isArray(input))
     return ["Scene must be an object."];
+  if (!["demo", "product"].includes(input.mode))
+    errors.push("请选择真实商品或虚构演示。旧项目请重新选择原图。");
+  for (const k of ["title", "description", "evidence", "language"])
+    if (k in input && typeof input[k] !== "string") errors.push(k + " must be text.");
   if (input.version !== SCENE_VERSION)
     errors.push(`version must be ${SCENE_VERSION}.`);
   if (
@@ -33,6 +38,8 @@ export function validateScene(input) {
     errors.push("canvas.background must be a six-digit hex color.");
   if (!Array.isArray(input.elements) || input.elements.length === 0)
     errors.push("elements must be a nonempty array.");
+  if (Array.isArray(input.elements) && !input.elements.some(e => e?.type === "image"))
+    errors.push("请先选择图片。");
   const ids = new Set();
   for (const [index, element] of (Array.isArray(input.elements)
     ? input.elements
@@ -64,10 +71,10 @@ export function validateScene(input) {
       errors.push(`${path}.text must be a string.`);
     if (
       element.type === "image" &&
-      (typeof element.src !== "string" || !isSafeImageSource(element.src))
+      (typeof element.src !== "string" || !isSafeImageSource(element.src, input.mode))
     )
       errors.push(
-        `${path}.src must be a local path, HTTPS URL, or image data URL.`,
+        `${path}.src 只能使用本次授权的图片。请重新选择图片。`,
       );
     if (
       element.type === "callout" &&
@@ -83,14 +90,9 @@ export function validateScene(input) {
   return errors;
 }
 
-export function isSafeImageSource(src) {
-  return (
-    /^data:image\/(?:png|jpeg|webp|svg\+xml);base64,[a-zA-Z0-9+/=]+$/.test(
-      src,
-    ) ||
-    /^https:\/\//i.test(src) ||
-    /^(?!\/)(?:\.\.?\/)*[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|svg)$/i.test(src)
-  );
+export function isSafeImageSource(src, mode) {
+  return mode === "demo" ? src === LAMP
+    : mode === "product" && (SLOT.test(src) || isRaster(src));
 }
 
 export function assertScene(input) {

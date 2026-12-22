@@ -1,12 +1,12 @@
 {
   "name": "scenebloom-skill",
-  "version": "0.2.1",
+  "version": "0.2.4",
   "private": true,
   "type": "module",
   "description": "Portable Agent Skill and dependency-free editor for editable product scene graphics.",
   "scripts": {
     "preview": "node scripts/serve.mjs",
-    "render:example": "node scripts/render.mjs --scene examples/luma-lamp.json --out demo-output",
+    "render:example": "node scripts/render.mjs --demo zh-CN --out demo-output",
     "test": "node --test tests/*.test.mjs"
   },
   "engines": {
